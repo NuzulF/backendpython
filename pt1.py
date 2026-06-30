@@ -69,12 +69,12 @@ def recalc_new_rating(df,
 ############################################################
 # Golden parameters (FINAL)
 ############################################################
-omega1 = 0.1
-omega2 = 0.2
-omega3 = 0.7
+omega1 = 0.11081
+omega2 = 0.20515
+omega3 = 0.68404
 
-beta_NR  = 0.0    # pure (rating+sentimen+jarak)
-alpha_NR = 0.5    # 50% user_part + 50% ibjoint
+beta_NR  = 0.36877    # pure (rating+sentimen+jarak)
+alpha_NR = 0.16856    # 50% user_part + 50% ibjoint
 
 
 ############################################################

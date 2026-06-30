@@ -18,7 +18,7 @@ OUT_DIR = os.path.join(current_dir,"T6b_v3_FULL")
 unseen_matrix = pd.read_csv(f"{OUT_DIR}/pred_unseen_T6b_v3.csv", index_col=0)
 
 # Load raw dataset to retrieve user/destination names
-df_raw = pd.read_csv("/content/drive/MyDrive/MODEL TMSA/TRIPJAVA/data_new1_ldanan.csv",
+df_raw = pd.read_csv(Path.cwd() / "data" / "data_new1_ldanan.csv",
                      encoding="latin1")
 
 lookup_user_name = df_raw.groupby("id_reviewer")["reviewer"].first()
@@ -40,7 +40,7 @@ for u in unseen_matrix.index:
         continue
 
     # ambil top-5 tertinggi
-    top5 = scores.sort_values(ascending=False).head(5)
+    top5 = scores.sort_values(ascending=False).head(6)
 
     for item_id, pred in top5.items():
         top5_rows.append([u, item_id, pred])
@@ -150,7 +150,7 @@ if u in unseen_matrix.index:
     )
 
     print(f"Top-5 for user {u} saved.")
-    display(df_top5_user)
+    print(df_top5_user)
 
 else:
     print(f"User {u} not found in unseen_matrix.")
